@@ -4,7 +4,7 @@ golangci-lint = "2.16.0"
 lua = "5.4.8"
 node = "24.24.0"
 "npm:markdownlint-cli2" = "0.24.2"
-uv = "0.13.13"
+uv = "0.13.14"
 
 [env]
 UV_PROJECT_ENVIRONMENT = "{{config_root}}/build/uv"
