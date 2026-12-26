@@ -8,28 +8,20 @@ on:
     branches:
       - "**"
 
-permissions: { }
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  zizmor:
-    name: zizmor latest via PyPI
+  zizmor-scan:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Scan workflows
+        uses: siutsin/actions/zizmor-scan@24ba9d77cc5945b3f521a4b7f70f393528cc489e2b6243e8bf9a25ff1719a91e # zizmor-scan/v1.2.0
         with:
-          persist-credentials: false
-
-      - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-
-      - name: Run zizmor
-        run: uvx zizmor --format=github .
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          code_scanning: "false"
+          min_severity: informational

@@ -5,6 +5,11 @@
   ],
   packageRules: [
     {
+      description: 'Each shared action has its own tags, such as setup-mise/v1.0.0.',
+      matchPackageNames: ['siutsin/actions'],
+      versioning: 'regex:^(?<compatibility>.+)/v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+    },
+    {
       description: 'Keep Lua below 5.5 while Luacheck requires Lua 5.4',
       matchManagers: ['mise'],
       matchDepNames: ['lua'],
