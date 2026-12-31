@@ -1,0 +1,42 @@
+name: AI Review
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  ai-review:
+    name: ai-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check Codex review result
+        uses: siutsin/actions/ai-review@113614d50f2be71193adf7b233ff4a1b5df50ad9586bac9cfdcd9a917112766e # ai-review/v1.2.0
+        with:
+          providers: codex
+
+  required-review:
+    # The default branch ruleset requires this exact check name.
+    name: Check Claude review result
+    needs: ai-review
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Require a successful ai-review check
+        env:
+          REVIEW_RESULT: ${{ needs.ai-review.result }}
+        run: test "$REVIEW_RESULT" = success
